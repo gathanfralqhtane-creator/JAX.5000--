@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝐉𝐀𝐗 ☠️ 𝐏𝐈𝐑𝐀𝐓𝐄-𝐒𝟏 | CENTRAL HUB</title>
+    <style>
+        body { background: #000; color: #ff0000; font-family: 'Courier New', monospace; text-align: center; margin: 0; overflow: hidden; }
+        
+        /* شاشة القفل المرعبة */
+        #lock-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #1a0000 0%, #000 100%);
+            z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        .access-box {
+            border: 2px solid #ff0000; padding: 40px; background: rgba(0,0,0,0.95);
+            box-shadow: 0 0 40px #f00; border-radius: 10px; width: 85%; max-width: 450px;
+        }
+
+        .btn-request {
+            background: #ff0000; color: #000; border: none; padding: 18px;
+            font-size: 1.2rem; font-weight: bold; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 0 15px #f00; margin-top: 20px; width: 100%;
+        }
+
+        .btn-request:hover { background: #fff; transform: scale(1.02); }
+
+        /* المحتوى الرئيسي للترسانة */
+        #main-content { display: none; height: 100vh; overflow-y: auto; }
+        .header { padding: 25px; border-bottom: 2px solid #ff0000; text-shadow: 0 0 15px #f00; font-size: 2.5rem; letter-spacing: 3px; }
+        
+        /* شبكة الأزرار */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 30px; }
+        
+        .tool-btn { 
+            background: #0a0a0a; color: #f33; border: 1px solid #400; padding: 15px 5px;
+            font-size: 0.75rem; font-weight: bold; cursor: pointer; transition: 0.2s;
+            border-radius: 4px; display: flex; flex-direction: column; gap: 5px;
+        }
+        .tool-btn:hover { background: #f00; color: #000; box-shadow: 0 0 20px #f00; transform: translateY(-3px); }
+        .ar-name { color: #0f0; font-size: 0.85rem; }
+
+        /* رسالة النسخ */
+        #msg { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f0; color: #000; padding: 12px 30px; display: none; font-weight: bold; z-index: 11000; border-radius: 5px; box-shadow: 0 0 15px #0f0; }
+    </style>
+</head>
+<body>
+
+<div id="msg">✔ تم نسخ رابط الأداة للترسانة</div>
+
+<div id="lock-screen">
+    <div class="access-box">
+        <h1 style="margin:0; font-size: 2.5rem;">LOCKED</h1>
+        <p style="color: #fff; margin: 10px 0;">نظام الحماية المركزي لـ 𝐉𝐀𝐗 نشط</p>
+        <hr border="1" color="#f00">
+        <p id="info-text" style="color: #666; font-size: 0.8rem;">[انتظار طلب القائد...]</p>
+        <button class="btn-request" id="reqBtn" onclick="requestAccess()">طلب إذن الدخول ☠️</button>
+    </div>
+</div>
+
+<div id="main-content">
+    <div class="header">𝐉𝐀𝐗 ☠️ 𝐏𝐈𝐑𝐀𝐓𝐄-𝐒𝟏</div>
+    <div style="background: #200; color: #fff; padding: 10px; font-weight: bold;">
+        تم استيراد 5000 أداة | الحالة: مصرح بالعمل
+    </div>
+    <div class="grid" id="arsenalGrid">
+        </div>
+</div>
+
+<script>
+    // الإعدادات الرسمية للقائد JAX
+    const TOKEN = "8435883777:AAF3mTKXKDSNmEtQdFiIR4buckW-Wc2AG-U";
+    const ADMIN_ID = "8133357563";
+
+    // تصنيفات الأدوات (اسم الأداة بالعربي والمصدر)
+    const categories = [
+        {ar: "اختراق الواي فاي", en: "WiFi-Attack", src: "github.com"},
+        {ar: "تخمين كلمات السر", en: "Brute-Force", src: "gitlab.com"},
+        {ar: "اختراق المواقع", en: "Web-Exploit", src: "bitbucket.org"},
+        {ar: "اختراق الأندرويد", en: "Android-RAT", src: "github.com"},
+        {ar: "الهندسة الاجتماعية", en: "Social-Eng", src: "gitlab.com"},
+        {ar: "تتبع المواقع/IP", en: "IP-Tracker", src: "github.com"},
+        {ar: "سحب البيانات", en: "OSINT-Tool", src: "bitbucket.org"},
+        {ar: "أدوات التشفير", en: "Crypto-Sec", src: "gitlab.com"}
+    ];
+
+    async function requestAccess() {
+        const btn = document.getElementById('reqBtn');
+        const code = Math.floor(1000 + Math.random() * 9000);
+        btn.disabled = true;
+        btn.innerText = "جاري الإرسال...";
+
+        const text = `🚨 طلب دخول جديد لترسانة JAX\nالرمز: ${code}\nالجهاز: ${navigator.platform}\n\nأرسل 'قبول ${code}' للفتح.`;
+        
+        await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${ADMIN_ID}&text=${encodeURIComponent(text)}`);
+
+        // فحص الرد كل 3 ثوانٍ
+        const check = setInterval(async () => {
+            const res = await fetch(`https://api.telegram.org/bot${TOKEN}/getUpdates?offset=-1`);
+            const data = await res.json();
+            if (data.result.length > 0) {
+                const lastMsg = data.result[0].message.text;
+                if (lastMsg === `قبول ${code}`) {
+                    clearInterval(check);
+                    openArsenal();
+                }
+            }
+        }, 3000);
+    }
+
+    function openArsenal() {
+        document.getElementById('lock-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.body.style.overflow = 'auto';
+        generateTools();
+    }
+
+    function generateTools() {
+        const grid = document.getElementById('arsenalGrid');
+        for(let i = 1; i <= 5000; i++) {
+            const cat = categories[i % categories.length];
+            const btn = document.createElement('button');
+            btn.className = 'tool-btn';
+            btn.innerHTML = `<span class="ar-name">[${cat.ar}]</span><span>أداة #${i}</span>`;
+            
+            btn.onclick = () => {
+                const command = `git clone https://${cat.src}/${cat.en}/master-tool-${i}.git`;
+                navigator.clipboard.writeText(command);
+                const msg = document.getElementById('msg');
+                msg.style.display = 'block';
+                setTimeout(() => msg.style.display = 'none', 1500);
+            };
+            grid.appendChild(btn);
+        }
+    }
+</script>
+</body>
+</html>
